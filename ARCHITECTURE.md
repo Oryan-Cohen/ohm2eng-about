@@ -84,6 +84,8 @@ Trusting a measurement takes a three-step proof: the link is alive, the measurin
 
 A **compare** view then draws the simulated and the measured waveform on **one shared vertical axis** - two auto-scaled axes would make a 5 V square wave and 50 mV of noise look identical - aligns them by correlation before judging, and names the gap as gain, offset, or genuine shape.
 
+**On the real card (since November 2026).** Building against a mock first paid off: on the day the card arrived there was one suspect - the hardware - and the software only had to learn what a model could not tell it. Two lessons from the bench shaped the layer. First, **measure, don't assume**: the card converts its channels one after another, so two numbers from "the same instant" are a few microseconds apart - the card now reports that gap itself, and the software corrects edges and phase with it (without it, a 4-bit counter read 3 → 7 → 4). Second, **a bench instrument, not a plot**: the hardware scope gained what a lab scope has - per-channel scales, sin(x)/x reconstruction, automatic measurements, reference traces, a logic analyzer with bus decoding - and every number it shows comes from the same functions that grade the exercises, so what the student reads is what the checker computes.
+
 ---
 
 ## The learning platform

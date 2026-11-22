@@ -35,7 +35,7 @@ A teaching platform first, and a serious circuit simulator second.
 
 ## Who it is for
 
-**Electrical-engineering and computer-science students** - from their first digital-circuits and computer-architecture courses, through the analog and digital lab courses, to the job interview at the end - and **the lecturers who teach them**, who can follow a class's progress from inside the app. The whole interface runs in **Hebrew and English**.
+**Electrical-engineering and computer-science students** - from their first digital-circuits and computer-architecture courses, through the analog and digital lab courses, to the job interview at the end - and **the lecturers who teach them**, who can follow a class's progress from inside the app. With the OHM2ENG card it is also a **lab in a bag**: a student rehearsing an experiment before the lab session, or one who missed sessions - on reserve duty, for instance - can build the circuit on a breadboard, measure it and be graded, without a lab. The whole interface runs in **Hebrew and English**.
 
 ---
 
@@ -43,7 +43,7 @@ A teaching platform first, and a serious circuit simulator second.
 
 OHM2ENG does two big things in the browser, and a third that reaches outside it:
 
-1. **Analog + digital circuit simulator.** Place components on an HTML5 canvas - 254 of them, from resistors, transistors and op-amps to sources, logic gates and ICs - wire them up, hit **Run**, and read results back through real virtual instruments: **oscilloscope, multimeter, Bode plotter, logic analyzer, function generator, curve tracer**.
+1. **Analog + digital circuit simulator.** Place components on an HTML5 canvas - 270 of them, from resistors, transistors and op-amps to sources, logic gates and ICs - wire them up, hit **Run**, and read results back through real virtual instruments: **oscilloscope, multimeter, Bode plotter, logic analyzer, function generator, curve tracer**.
 
    Underneath is a SPICE-class engine: DC operating point, AC / Bode, transient, parameter sweeps, noise, transfer function, pole-zero, Monte-Carlo tolerance runs and Fourier / THD. Devices are modelled the way SPICE models them - Gummel-Poon BJTs; MOSFETs with a smooth subthreshold-to-saturation channel, a body diode and datasheet capacitances; junction capacitance on diodes, BJTs and JFETs - and parts such as the TL431, optocouplers, photodiodes and power MOSFETs take their numbers straight from the manufacturer's datasheet. **The engine is held to ngspice**, the open-source reference simulator: dozens of tests compare it against golden ngspice output, and differential fuzzers throw random circuits at both simulators and compare the answers.
 
@@ -96,7 +96,15 @@ Design rules worth stating: the bridge **informs, it never locks** (no exercise 
   <img src="docs/hil-card-top-layer.jpg" width="37%" alt="The top copper layer of the OHM2ENG card: copper with its ground pour in red, silkscreen in yellow">
 </p>
 
-<sub>*The OHM2ENG card as ordered - the assembled board and its top copper layer, rendered from the design files. A photo of the real one follows bring-up.*</sub>
+<sub>*The OHM2ENG card as designed - the assembled board and its top copper layer, rendered from the design files.*</sub>
+
+<p align="center">
+  <img src="docs/bench-divider-sim-vs-hw.jpg" width="32%" alt="A frequency divider on a breadboard: the simulated scope and the measured one side by side on the laptop, the card wired below">
+  <img src="docs/bench-diode-iv-xy.jpg" width="32%" alt="A diode's current-voltage curve on the hardware scope in X-Y mode, the card and breadboard in front of the laptop">
+  <img src="docs/bench-ohmmeter.jpg" width="32%" alt="The hardware multimeter reading a 10 kΩ resistor as 10.10 kΩ">
+</p>
+
+<sub>*The real card on the bench, November 2026. Left: a flip-flop frequency divider - the simulated scope and the measured one side by side, on the same circuit. Middle: a diode's I-V curve drawn by the hardware scope in X-Y mode. Right: the multimeter reading a 10 kΩ resistor as 10.10 kΩ.*</sub>
 
 One USB card in place of a lab bench. It **measures** the student's breadboard and **feeds** it:
 
@@ -108,7 +116,9 @@ One USB card in place of a lab bench. It **measures** the student's breadboard a
 
 All of it over the one cable that also powers the card - no bench supply, no driver to install. The student builds on a breadboard, runs jumper wires from a single labelled connector, flips the task from *Simulation* to *Hardware*, and the app works out from the drawn circuit which output drives what. The outputs stay disconnected until the card is ready, so nothing reaches the breadboard by accident.
 
-> **Status:** designed and checked; the first boards are in fabrication (November 2026). The software side is complete and tested against a model of the card.
+On screen it behaves like a bench instrument: a scope with per-channel scales, a trigger, automatic measurements computed by the very functions that grade the exercises, saved reference traces and an X-Y mode; a multimeter that prints every reading with its uncertainty; a Bode sweep; and a logic analyzer that reads the probes as a bus and says whether a counter actually counts.
+
+> **Status:** built, calibrated and **in use since November 2026** - filters, Bode sweeps, frequency dividers, counters and component readings have been measured on it. Cards are assembled in small numbers; until ordering opens on the site, ask through the feedback button in the app.
 
 ---
 
@@ -118,7 +128,7 @@ All of it over the one cable that also powers the card - no bench supply, no dri
 |-------|-----------|
 | **Client** | Vanilla ES6 modules + HTML5 Canvas (no framework) |
 | **Server** | Cloudflare Worker - Hono framework, TypeScript |
-| **Solver** | MNA with a sparse LU + Newton-Raphson, variable-step transient (~21,700 lines, isomorphic client/server), held to ngspice |
+| **Solver** | MNA with a sparse LU + Newton-Raphson, variable-step transient (~22,700 lines, isomorphic client/server), held to ngspice |
 | **Hardware** | Web Serial → the OHM2ENG USB card, its own firmware |
 | **Hosting** | Cloudflare Pages + Worker |
 | **i18n** | Hebrew / English |
@@ -127,16 +137,17 @@ All of it over the one cable that also powers the card - no bench supply, no dri
 
 ## Highlights
 
-- **254 components** across **32 categories** in the parts library, many with numbers read from the manufacturer's datasheet
+- **270 components** across **32 categories** in the parts library, many with numbers read from the manufacturer's datasheet
 - **Nine analyses:** DC operating point, AC / Bode, transient, parameter sweeps, noise, transfer function, pole-zero, Monte-Carlo tolerance and Fourier / THD
 - **Held to ngspice** - golden-output tests for SPICE export, noise, transfer function, pole-zero and Fourier, plus differential fuzzers that run random circuits through both simulators
 - Real device physics: Gummel-Poon BJTs, MOSFETs (smooth subthreshold channel, body diode, datasheet capacitances), diodes and JFETs with junction capacitance, thyristors, op-amps (soft saturation + oscillator modes)
-- Six draggable virtual instruments with FFT, Bode, and cursor measurements
+- Six draggable virtual instruments with FFT, Bode, cursors and automatic measurements
+- **Continuous RUN, like a bench scope** (the student's choice) - the circuit runs in real time, and a value edited mid-run changes the waveform without a restart
 - **EDA-style wiring** - orthogonal auto-routing around parts, a junction dot only where three or more connections meet, real T-joins, and a wire selected as one object: what looks connected is connected
 - **Graded labs** - 28 experiments, 150 sections, each checked against the student's own circuit
 - **Comprehensive computer-architecture course** - 126 levels in 13 projects; its first part builds a computer from a single NAND gate up (Hack / VM / Jack), then it extends well beyond into RISC-V, datapath & control, pipelining, caches, and virtual memory; student code is actually executed and graded, not pattern-matched
 - **Job-interview prep** - a career center of graded EE/CS questions
-- **Optional hardware bridge + the OHM2ENG card** - one USB card that is a scope, generator, DC supply and meter: build the circuit for real and answer the same graded exercise with real measurements; a compare view puts the simulated and measured waveforms on one axis
+- **Optional hardware bridge + the OHM2ENG card** - one USB card that is a 4-channel scope, generator, DC supply, multimeter, Bode plotter and logic analyzer: build the circuit for real and answer the same graded exercise with real measurements; a compare view puts the simulated and measured waveforms on one axis
 - **Class view for lecturers** - students join with a code; the lecturer follows progress and study time
 - **10,000+ automated tests** - unit, Worker route, and browser end-to-end
 - SPICE netlist import / export
