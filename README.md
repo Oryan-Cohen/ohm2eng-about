@@ -100,11 +100,11 @@ Design rules worth stating: the bridge **informs, it never locks** (no exercise 
 
 <p align="center">
   <img src="docs/bench-divider-sim-vs-hw.jpg" width="32%" alt="A frequency divider on a breadboard: the simulated scope and the measured one side by side on the laptop, the card wired below">
+  <img src="docs/bench-differentiator-sine-cosine.jpg" width="32%" alt="An op-amp differentiator on a breadboard: sine in, cosine out - the simulated scope and the measured one side by side on the laptop">
   <img src="docs/bench-diode-iv-xy.jpg" width="32%" alt="A diode's current-voltage curve on the hardware scope in X-Y mode, the card and breadboard in front of the laptop">
-  <img src="docs/bench-ohmmeter.jpg" width="32%" alt="The hardware multimeter reading a 10 kΩ resistor as 10.10 kΩ">
 </p>
 
-<sub>*The real card on the bench, November 2026. Left: a flip-flop frequency divider - the simulated scope and the measured one side by side, on the same circuit. Middle: a diode's I-V curve drawn by the hardware scope in X-Y mode. Right: the multimeter reading a 10 kΩ resistor as 10.10 kΩ.*</sub>
+<sub>*The real card on the bench, November 2026. Left: a flip-flop frequency divider - the simulated scope and the measured one side by side, on the same circuit. Middle: an op-amp differentiator - a sine goes in and a cosine comes out, simulated and measured on the same screen. Right: a diode's I-V curve drawn by the hardware scope in X-Y mode.*</sub>
 
 One USB card in place of a lab bench. It **measures** the student's breadboard and **feeds** it:
 
