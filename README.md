@@ -31,6 +31,13 @@ The philosophy is *learn by doing, then get verified*. Every exercise ends in a 
 
 A teaching platform first, and a serious circuit simulator second.
 
+### What sets it apart
+
+- **Graded by running the work, not by matching it.** The engine solves the student's own circuit and the emulators execute the student's own code; the checker reads the result. There is no answer string to copy.
+- **A simulator that is checked against a reference, not only against itself.** The engine is compared with ngspice, the open-source SPICE, by golden-output tests and by fuzzers that feed random circuits to both.
+- **The same exercise on a real breadboard.** One USB card replaces the lab bench (scope, generator, DC source, multimeter). The exercise, and the code that grades it, stay exactly the same, and the measured trace can be laid over the simulated one.
+- **Everything in one browser tab.** Nothing to install. Simulator, two courses, three graded labs and interview prep, in Hebrew and English. A guest gets all of it.
+
 ---
 
 ## Who it is for
@@ -118,7 +125,7 @@ All of it over the one cable that also powers the card - no bench supply, no dri
 
 On screen it behaves like a bench instrument: a scope with per-channel scales, a trigger, automatic measurements computed by the very functions that grade the exercises, saved reference traces and an X-Y mode; a multimeter that prints every reading with its uncertainty; a Bode sweep; and a logic analyzer that reads the probes as a bus and says whether a counter actually counts.
 
-> **Status:** built, calibrated and **in use since November 2026** - filters, Bode sweeps, frequency dividers, counters and component readings have been measured on it. Cards are assembled in small numbers; until ordering opens on the site, ask through the feedback button in the app.
+> **Status:** built, calibrated and **in use since November 2026** - filters, Bode sweeps, frequency dividers, counters, a diode's I-V curve and component readings have been measured on it. Cards are assembled in small numbers; until ordering opens on the site, ask through the feedback button in the app.
 
 ---
 
@@ -158,14 +165,14 @@ On screen it behaves like a bench instrument: a scope with per-channel scales, a
 
 ## Try it
 
-It's **live and free to start** - open **[ohm2eng.com](https://ohm2eng.com)** in any browser, with nothing to install. Jump straight in as a guest, or create an account to save your progress across devices and follow the full course tracks. Works on desktop and tablet, in English or Hebrew.
+It's **live and free to start** - open **[ohm2eng.com](https://ohm2eng.com)** in any browser, with nothing to install. Jump straight in as a guest - every course, lab and instrument is open - or create an account to save your circuits and progress in the cloud, on any device. Works on desktop and tablet, in English or Hebrew.
 
 ---
 
 ## Status
 
 > **This repository is only a condensed overview - a summary of what OHM2ENG is.**
-> The **complete project**, documented in far greater detail, lives in a separate **private repository**: the full source code (client, Cloudflare Worker solver, all course content and emulators), the in-depth engineering handbook, the CI pipeline, and the full test suites - everything. Access to the full private repository can be granted on request - feel free to reach out (for example, via LinkedIn).
+> The **complete project**, documented in far greater detail, lives in a separate **private repository**: the full source code (client, Cloudflare Worker solver, all course content and emulators), two in-depth books (the architecture, and the project's story, decisions and illustrated user guide), the CI pipeline, and the full test suites - everything. Access to the full private repository can be granted on request - feel free to reach out (for example, via LinkedIn).
 
 The application is live at **[ohm2eng.com](https://ohm2eng.com)** - no setup required. This is a proprietary project - see [LICENSE](LICENSE).
 
