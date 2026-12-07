@@ -113,6 +113,12 @@ Design rules worth stating: the bridge **informs, it never locks** (no exercise 
 
 <sub>*The real card on the bench, November 2026. Left: a flip-flop frequency divider - the simulated scope and the measured one side by side, on the same circuit. Middle: an op-amp differentiator - a sine goes in and a cosine comes out, simulated and measured on the same screen. Right: a diode's I-V curve drawn by the hardware scope in X-Y mode.*</sub>
 
+<p align="center">
+  <img src="docs/demo-hw-astable-kick-pot.gif" width="70%" alt="The hardware scope, live: two monostables at rest show flat lines, one pulse from the card's generator starts them oscillating, and turning a potentiometer on the breadboard changes the waveform on screen as it turns">
+</p>
+
+<sub>*Live, not a capture: two monostables wired in a loop sit at rest until one pulse from the card's generator starts them, and the loop keeps oscillating after the generator stops. Then a potentiometer on the breadboard is turned, and the duty cycle and frequency change on screen as it turns (shown at 2x speed).*</sub>
+
 One USB card in place of a lab bench. It **measures** the student's breadboard and **feeds** it:
 
 - a **4-channel oscilloscope and voltmeter** - ±33 V, auto-ranging down to 4 mV steps
