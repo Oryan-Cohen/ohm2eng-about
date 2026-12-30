@@ -15,11 +15,11 @@
 
 <sub>*A half-wave rectifier running live - the oscilloscope shows the input sine (green, channel 2) against the rectified output (yellow, channel 1), and the 0.7 V the diode keeps for itself. Solved by the MNA engine, right in the browser.*</sub>
 
-### The whole loop, end to end
+### Build it, run it, measure it
 
-![A guided lab: the task opens, a diode bridge with a filter capacitor and a load is built and wired, Run starts it, the oscilloscope shows both ends of the load and the smoothed DC voltage between them, and the lab grades the result](docs/demo-lab-bridge-v3.gif)
+![A diode-bridge supply built part by part on the canvas: generator, transformer, bridge, load. Run starts it and the oscilloscope shows the generator's sine and the full-wave output on the load; a filter capacitor is added and the output turns into smooth DC](docs/demo-bridge.gif)
 
-<sub>*One lab section from start to finish. The task asks for a DC supply from a grounded source; a function generator, a diode bridge, a filter capacitor and a load get wired up; **Run** solves the transient live, right in the browser, in a background worker; the oscilloscope shows the two ends of the floating load (yellow and green) and, on its Math trace, the DC voltage between them; and **Check** grades the circuit against the lab's own requirement - a ripple of at most 0.5 V - and compares it with the formula. Nothing here is mocked: the 0.26 V ripple around 3.43 V comes out of the solver.*</sub>
+<sub>*A DC supply from an empty canvas: a function generator, an isolating transformer, a diode bridge and a load, wired part by part. The scope's channel 1 (yellow) is on the generator and channel 2 (green) on the output. **Run** solves it live, right in the browser: the negative halves come out flipped up - pulses at 100 Hz from a 50 Hz source, two diode drops below its 10 V peak. Then a 100 µF capacitor goes in across the load, and the pulses become DC with a ripple of 0.66 V. Nothing here is mocked: the numbers come out of the solver.*</sub>
 
 ---
 
@@ -106,18 +106,12 @@ Design rules worth stating: the bridge **informs, it never locks** (no exercise 
 <sub>*The OHM2ENG card as designed - the assembled board and its top copper layer, rendered from the design files.*</sub>
 
 <p align="center">
-  <img src="docs/bench-divider-sim-vs-hw.jpg" width="32%" alt="A frequency divider on a breadboard: the simulated scope and the measured one side by side on the laptop, the card wired below">
-  <img src="docs/bench-differentiator-sine-cosine.jpg" width="32%" alt="An op-amp differentiator on a breadboard: sine in, cosine out - the simulated scope and the measured one side by side on the laptop">
-  <img src="docs/bench-diode-iv-xy.jpg" width="32%" alt="A diode's current-voltage curve on the hardware scope in X-Y mode, the card and breadboard in front of the laptop">
+  <img src="docs/bench-divider-new-scope.jpg" width="32%" alt="A frequency divider on a breadboard: the simulator's scope and the card's side by side on the laptop (screen replaced after the photo), the card wired below">
+  <img src="docs/bench-differentiator-new-scope.jpg" width="32%" alt="An op-amp differentiator on a breadboard: sine in, cosine out - the simulator's scope and the card's side by side on the laptop (screen replaced after the photo)">
+  <img src="docs/bench-diode-new-scope.jpg" width="32%" alt="A diode's current-voltage curve on the card's scope in X-Y mode (screen replaced after the photo), the card and breadboard in front of the laptop">
 </p>
 
-<sub>*The real card on the bench, November 2026. Left: a flip-flop frequency divider - the simulated scope and the measured one side by side, on the same circuit. Middle: an op-amp differentiator - a sine goes in and a cosine comes out, simulated and measured on the same screen. Right: a diode's I-V curve drawn by the hardware scope in X-Y mode.*</sub>
-
-<p align="center">
-  <img src="docs/demo-hw-astable-pot-hand.gif" width="70%" alt="The bench, live: on the laptop the hardware scope shows two monostables at rest as flat lines until one pulse from the card's generator starts them oscillating; then a hand turns a potentiometer on the breadboard with a screwdriver, and the waveform on the screen changes as it turns">
-</p>
-
-<sub>*Live, not a capture: two monostables wired in a loop sit at rest until one pulse from the card's generator starts them, and the loop keeps oscillating after the generator stops. Then the potentiometer on the breadboard is turned with a screwdriver, and the duty cycle and frequency change on screen as it turns (the start at 2x speed, the turning at 3x).*</sub>
+<sub>*The real card on the bench (photographed November 2026). Left: a D flip-flop frequency divider - the simulator's scope and the card's side by side, on the same circuit. Middle: an op-amp differentiator - a sine goes in and a cosine comes out. Right: a diode's I-V curve in the card's scope, X-Y mode. **The card, the breadboard and the wiring are as photographed; the laptop's screen was replaced afterwards with the scope's present look** - the same circuits simulated again, and the card's own traces played by the app's demo card, so read the screens as an illustration and not as a measurement.*</sub>
 
 One USB card in place of a lab bench. It **measures** the student's breadboard and **feeds** it:
 
