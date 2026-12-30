@@ -13,13 +13,13 @@
 
 ![OHM2ENG - a diode rectifier circuit simulated live, with the oscilloscope showing input vs. rectified output](docs/screenshot.png)
 
-<sub>*A half-wave rectifier running live - the oscilloscope shows the input sine (blue) against the rectified output (red), solved by the MNA engine and drawn back in the browser.*</sub>
+<sub>*A half-wave rectifier running live - the oscilloscope shows the input sine (green, channel 2) against the rectified output (yellow, channel 1), and the 0.7 V the diode keeps for itself. Solved by the MNA engine, right in the browser.*</sub>
 
 ### The whole loop, end to end
 
-![A guided lab: the task opens, a bridge-rectifier power supply is built and wired, Run solves it, the oscilloscope shows the AC input against the smoothed DC output, and the lab grades the result](docs/demo-lab-bridge-v2.gif)
+![A guided lab: the task opens, a diode bridge with a filter capacitor and a load is built and wired, Run starts it, the oscilloscope shows both ends of the load and the smoothed DC voltage between them, and the lab grades the result](docs/demo-lab-bridge-v3.gif)
 
-<sub>*One lab from start to finish. The task asks for a DC power supply; a transformer, a diode bridge, a smoothing capacitor and a load get wired up; **Run** solves the transient right in the browser, in a background worker - the circuit is small enough; channel B (blue) reads the AC input while channel A (red) reads the rectified, smoothed output; and **Check** grades the circuit against the lab's own pass criteria - average DC above 5.5 V, ripple under 1.3 V, no negative excursion - and explains why it passed. Nothing here is mocked: the 7.23 V average and 0.58 V ripple come out of the solver.*</sub>
+<sub>*One lab section from start to finish. The task asks for a DC supply from a grounded source; a function generator, a diode bridge, a filter capacitor and a load get wired up; **Run** solves the transient live, right in the browser, in a background worker; the oscilloscope shows the two ends of the floating load (yellow and green) and, on its Math trace, the DC voltage between them; and **Check** grades the circuit against the lab's own requirement - a ripple of at most 0.5 V - and compares it with the formula. Nothing here is mocked: the 0.26 V ripple around 3.43 V comes out of the solver.*</sub>
 
 ---
 
@@ -50,19 +50,19 @@ A teaching platform first, and a serious circuit simulator second.
 
 OHM2ENG does two big things in the browser, and a third that reaches outside it:
 
-1. **Analog + digital circuit simulator.** Place components on an HTML5 canvas - 270 of them, from resistors, transistors and op-amps to sources, logic gates and ICs - wire them up, hit **Run**, and read results back through real virtual instruments: **oscilloscope, multimeter, Bode plotter, logic analyzer, function generator, curve tracer**.
+1. **Analog + digital circuit simulator.** Place components on an HTML5 canvas - 268 of them, from resistors, transistors and op-amps to sources, logic gates and ICs - wire them up, hit **Run**, and read results back through virtual instruments: a **function generator**, a **multimeter**, a **curve tracer**, and a 2- or 4-channel **oscilloscope** laid out like the one on a lab bench - with triggering, cursors, automatic measurements, Math, FFT, **Bode** (its Frequency Response screen) and **digital lines** decoded as a bus, all in the one window.
 
    Underneath is a SPICE-class engine: DC operating point, AC / Bode, transient, parameter sweeps, noise, transfer function, pole-zero, Monte-Carlo tolerance runs and Fourier / THD. Devices are modelled the way SPICE models them - Gummel-Poon BJTs; MOSFETs with a smooth subthreshold-to-saturation channel, a body diode and datasheet capacitances; junction capacitance on diodes, BJTs and JFETs - and parts such as the TL431, optocouplers, photodiodes and power MOSFETs take their numbers straight from the manufacturer's datasheet. **The engine is held to ngspice**, the open-source reference simulator: dozens of tests compare it against golden ngspice output, and differential fuzzers throw random circuits at both simulators and compare the answers.
 
-![A guided RC low-pass filter lab with the Bode plotter showing the frequency roll-off](docs/screenshot-lab-bode.png)
+![A guided RC low-pass filter lab, graded correct, with the oscilloscope's Frequency Response screen showing gain and phase](docs/screenshot-lab-bode.png)
 
-<sub>*A guided lab: build an RC low-pass filter, then run an AC sweep on the Bode plotter and watch the gain roll off past its ~159 Hz cutoff - the task panel gives you the theory and checks your circuit.*</sub>
+<sub>*A guided lab: design an RC low-pass filter with a 159 Hz corner, then sweep it on the oscilloscope's Frequency Response screen - gain and phase, with the -3 dB marker on 158.8 Hz. The task states the requirement, not the values; the check measures the corner and the slope of the student's own circuit.*</sub>
 
 2. **An electrical-engineering & CS learning platform.** A 16-lecture digital-circuits course; a comprehensive **computer-architecture course** whose *first part* is building a working computer from a single NAND logic gate up (through **Hack**, a **VM**, and a **Jack compiler**), and which then goes well beyond that foundation into **RISC-V, datapath & control, pipelining, caches, and virtual memory** - with genuine emulators at every layer.
 
    Chip levels are *drawn*; from project 4 on they are *written* - the student types real **Hack assembly** and later **RISC-V**, and the emulator runs the program to decide whether it passed.
 
-   Alongside it: **graded labs** - 28 experiments with 150 sections in three labs, each section checked against the student's own work by solving their circuit, reading its waveforms or running its truth table - and **job-interview prep** (a career center of graded EE/CS questions). All of it is wrapped in a Leitner **spaced-repetition** scheduler and cloud progress sync. **Guests** get every course, instrument and interview; **registered** users also save circuits and sync progress across devices. **Lecturers** get a class view: students join their class with a code, and the lecturer follows their progress and study time.
+   Alongside it: **graded labs** - 28 experiments with 185 sections in three labs, each section checked against the student's own work by solving their circuit, reading its waveforms or running its truth table - and **job-interview prep** (a career center of graded EE/CS questions). All of it is wrapped in a Leitner **spaced-repetition** scheduler and cloud progress sync. **Guests** get every course, instrument and interview; **registered** users also save circuits and sync progress across devices. **Lecturers** get a class view: students join their class with a code, and the lecturer follows their progress and study time.
 
 ![Building an XOR gate from NOT, AND, and OR gates in the computer-architecture course, with the live HDL preview showing the chip the drawing describes](docs/screenshot-logic.png)
 
@@ -70,7 +70,7 @@ OHM2ENG does two big things in the browser, and a third that reaches outside it:
 
 ![An interview question in the career center: an op-amp integrator, answered blind, with the oscilloscope revealed afterwards showing the triangle wave the answer predicted](docs/screenshot-career.png)
 
-<sub>*Interview prep, graded. An op-amp integrator fed a square wave: the question asks for the time constant, then for the peak-to-peak swing of the output - and the oscilloscope stays **hidden** while you answer, so the numbers have to be derived rather than read off. Answer both correctly and the scope opens on the triangle wave you just predicted, followed by the interviewer's next question.*</sub>
+<sub>*Interview prep, graded. An op-amp integrator fed a square wave: the question asks for the time constant, then for the peak-to-peak swing of the output - and the oscilloscope stays **hidden** while you answer, so the numbers have to be derived rather than read off. Answer both correctly and the scope opens on the triangle wave you just predicted - 1 V peak to peak - followed by the interviewer's next question.*</sub>
 
 ---
 
@@ -129,7 +129,7 @@ One USB card in place of a lab bench. It **measures** the student's breadboard a
 
 All of it over the one cable that also powers the card - no bench supply, no driver to install. The student builds on a breadboard, runs jumper wires from a single labelled connector, flips the task from *Simulation* to *Hardware*, and the app works out from the drawn circuit which output drives what. The outputs stay disconnected until the card is ready, so nothing reaches the breadboard by accident.
 
-On screen it behaves like a bench instrument: a scope with per-channel scales, a trigger, automatic measurements computed by the very functions that grade the exercises, saved reference traces and an X-Y mode; a multimeter that prints every reading with its uncertainty; a Bode sweep; and a logic analyzer that reads the probes as a bus and says whether a counter actually counts.
+On screen it behaves like a bench instrument: a scope with per-channel scales, a trigger, automatic measurements computed by the very functions that grade the exercises, saved reference traces, an X-Y mode, a Bode sweep, and digital lines read as a bus, which say whether a counter actually counts; and a multimeter that prints every reading with its uncertainty.
 
 > **Status:** built, calibrated and **in use since November 2026** - filters, Bode sweeps, frequency dividers, counters, a diode's I-V curve and component readings have been measured on it. Cards are assembled in small numbers; until ordering opens on the site, ask through the feedback button in the app.
 
@@ -141,7 +141,7 @@ On screen it behaves like a bench instrument: a scope with per-channel scales, a
 |-------|-----------|
 | **Client** | Vanilla ES6 modules + HTML5 Canvas (no framework) |
 | **Server** | Cloudflare Worker - Hono framework, TypeScript |
-| **Solver** | MNA with a sparse LU + Newton-Raphson, variable-step transient (~22,700 lines, isomorphic client/server), held to ngspice |
+| **Solver** | MNA with a sparse LU + Newton-Raphson, variable-step transient (~23,600 lines, isomorphic client/server), held to ngspice |
 | **Hardware** | Web Serial → the OHM2ENG USB card, its own firmware |
 | **Hosting** | Cloudflare Pages + Worker |
 | **i18n** | Hebrew / English |
@@ -150,17 +150,17 @@ On screen it behaves like a bench instrument: a scope with per-channel scales, a
 
 ## Highlights
 
-- **270 components** across **32 categories** in the parts library, many with numbers read from the manufacturer's datasheet
+- **268 components** across **32 categories** in the parts library, many with numbers read from the manufacturer's datasheet
 - **Nine analyses:** DC operating point, AC / Bode, transient, parameter sweeps, noise, transfer function, pole-zero, Monte-Carlo tolerance and Fourier / THD
 - **Held to ngspice** - golden-output tests for SPICE export, noise, transfer function, pole-zero and Fourier, plus differential fuzzers that run random circuits through both simulators
 - Real device physics: Gummel-Poon BJTs, MOSFETs (smooth subthreshold channel, body diode, datasheet capacitances), diodes and JFETs with junction capacitance, thyristors, op-amps (soft saturation + oscillator modes)
-- Six draggable virtual instruments with FFT, Bode, cursors and automatic measurements
-- **Continuous RUN, like a bench scope** (the student's choice) - the circuit runs in real time, and a value edited mid-run changes the waveform without a restart
+- **An oscilloscope like the one on the bench** - 2 or 4 channels, Edge / Pulse trigger, Zoom, cursors, automatic measurements, Math, reference traces, X-Y, FFT, Frequency Response (Bode) and digital lines with a bus; the same panel for the simulation and for the real card. Beside it a multimeter, a function generator and a curve tracer
+- **Continuous RUN, like a bench scope** (the default; a one-shot capture is one click away) - the circuit runs in real time, and a value edited mid-run changes the waveform without a restart
 - **EDA-style wiring** - orthogonal auto-routing around parts, a junction dot only where three or more connections meet, real T-joins, and a wire selected as one object: what looks connected is connected
-- **Graded labs** - 28 experiments, 150 sections, each checked against the student's own circuit
+- **Graded labs** - 28 experiments, 185 sections, each checked against the student's own circuit
 - **Comprehensive computer-architecture course** - 126 levels in 13 projects; its first part builds a computer from a single NAND gate up (Hack / VM / Jack), then it extends well beyond into RISC-V, datapath & control, pipelining, caches, and virtual memory; student code is actually executed and graded, not pattern-matched
 - **Job-interview prep** - a career center of graded EE/CS questions
-- **Optional hardware bridge + the OHM2ENG card** - one USB card that is a 4-channel scope, generator, DC supply, multimeter, Bode plotter and logic analyzer: build the circuit for real and answer the same graded exercise with real measurements; a compare view puts the simulated and measured waveforms on one axis
+- **Optional hardware bridge + the OHM2ENG card** - one USB card that is a 4-channel scope, generator, DC supply and multimeter, its scope with Bode and digital lines: build the circuit for real and answer the same graded exercise with real measurements; a compare view puts the simulated and measured waveforms on one axis
 - **Class view for lecturers** - students join with a code; the lecturer follows progress and study time
 - **10,000+ automated tests** - unit, Worker route, and browser end-to-end
 - SPICE netlist import / export
