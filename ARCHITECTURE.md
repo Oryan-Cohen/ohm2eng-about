@@ -70,6 +70,18 @@ The netlist joins wires at their **ends** only, so a schematic can lie: a wire t
 
 An optional third producer sits beside the in-browser engine and the server: **a real circuit on a real breadboard**, read through **the OHM2ENG card** over Web Serial. One USB card both **measures** the breadboard and **feeds** it - a 4-channel scope and voltmeter, a function generator, a programmable DC supply, a current meter and five digital lines, all over the cable that also powers it.
 
+<p align="center">
+  <img src="docs/hil-card-top-layer.jpg" width="40%" alt="The top copper layer of the OHM2ENG card: copper with its ground pour in red, silkscreen in yellow">
+</p>
+
+What the card has:
+
+- a **4-channel oscilloscope and voltmeter** - ±33 V, auto-ranging down to 4 mV steps
+- a **function generator** - sine, triangle or square, up to 100 kHz
+- a **programmable DC supply** - current-limited, so a short is harmless
+- a **current meter**, plus **resistance** and **capacitance** readings, each printed with its uncertainty
+- **5 digital lines**, each an input or an output, read as a bus on the scope
+
 The constraint that shaped everything: **the grading logic must not know which producer answered**. A measurement is mapped back onto the exact context an exercise's checker already consumes, keyed by component, so every existing check works unchanged against real voltages. Switching a task from *simulation* to *hardware* swaps the **producer** of the numbers - never the question, and never the standard it is held to. The circuit the student drew also decides what the card outputs: a generator on the canvas drives the card's generator, a supply drives the matching rail or the programmable source, and a part the card cannot provide is named, with the reason.
 
 Five rules hold the layer together:
@@ -86,11 +98,22 @@ A **compare** view then draws the simulated and the measured waveform on **one s
 
 **On the real card (since November 2026).** Building against a mock first paid off: on the day the card arrived there was one suspect - the hardware - and the software only had to learn what a model could not tell it. Two lessons from the bench shaped the layer. First, **measure, don't assume**: the card converts its channels one after another, so two numbers from "the same instant" are a few microseconds apart - the card now reports that gap itself, and the software corrects edges and phase with it (without it, a 4-bit counter read 3 → 7 → 4). Second, **a bench instrument, not a plot**: the hardware scope gained what a lab scope has - per-channel scales, sin(x)/x reconstruction, automatic measurements, reference traces, digital lines with bus decoding - and every number it shows comes from the same functions that grade the exercises, so what the student reads is what the checker computes.
 
+<p align="center">
+  <img src="docs/bench-differentiator-new-scope.jpg" width="32%" alt="An op-amp differentiator on a breadboard, sine in and cosine out, with both scopes on the laptop (screen replaced after the photo)">
+  <img src="docs/bench-diode-new-scope.jpg" width="32%" alt="A diode's current-voltage curve on the card's scope in X-Y mode (screen replaced after the photo)">
+</p>
+
+<sub>*The card on the bench, photographed in November 2026: an op-amp differentiator, and a diode's I-V curve in X-Y mode. The laptop's screen was replaced afterwards with the scope's present look - the same circuits simulated again, and the card's traces played by the app's demo card - so read the screens as an illustration and not as a measurement.*</sub>
+
 ---
 
 ## The learning platform
 
 Beyond the simulator, OHM2ENG runs **genuine emulators** for its computer-architecture course - a Hack CPU, a RISC-V core, a VM translator, and a Jack compiler. Student code is **actually executed and checked against expected behavior**, not pattern-matched against a string. Grading that must not be guessable is verified server-side.
+
+![An interview question in the career center: an op-amp integrator, answered blind, with the oscilloscope revealed afterwards](docs/screenshot-career.png)
+
+<sub>*Interview prep: the oscilloscope stays hidden while the student answers, so the numbers have to be derived rather than read off. Answer correctly and it opens on the waveform the answer predicted.*</sub>
 
 The same "learn by doing, then get verified" loop drives the **graded labs** - each section checked by solving the student's own circuit, reading its waveforms, or running its truth table - the interview-prep question bank, and a spaced-repetition scheduler that decides what to review and when.
 
