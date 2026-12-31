@@ -98,13 +98,6 @@ A **compare** view then draws the simulated and the measured waveform on **one s
 
 **On the real card (since November 2026).** Building against a mock first paid off: on the day the card arrived there was one suspect - the hardware - and the software only had to learn what a model could not tell it. Two lessons from the bench shaped the layer. First, **measure, don't assume**: the card converts its channels one after another, so two numbers from "the same instant" are a few microseconds apart - the card now reports that gap itself, and the software corrects edges and phase with it (without it, a 4-bit counter read 3 → 7 → 4). Second, **a bench instrument, not a plot**: the hardware scope gained what a lab scope has - per-channel scales, sin(x)/x reconstruction, automatic measurements, reference traces, digital lines with bus decoding - and every number it shows comes from the same functions that grade the exercises, so what the student reads is what the checker computes.
 
-<p align="center">
-  <img src="docs/bench-differentiator-new-scope.jpg" width="32%" alt="An op-amp differentiator on a breadboard, sine in and cosine out, with both scopes on the laptop (screen replaced after the photo)">
-  <img src="docs/bench-diode-new-scope.jpg" width="32%" alt="A diode's current-voltage curve on the card's scope in X-Y mode (screen replaced after the photo)">
-</p>
-
-<sub>*The card on the bench, photographed in November 2026: an op-amp differentiator, and a diode's I-V curve in X-Y mode. The laptop's screen was replaced afterwards with the scope's present look - the same circuits simulated again, and the card's traces played by the app's demo card - so read the screens as an illustration and not as a measurement.*</sub>
-
 ---
 
 ## The learning platform

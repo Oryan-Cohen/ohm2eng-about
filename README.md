@@ -48,11 +48,16 @@ Every exercise is graded by running the student's own work, never by comparing i
 One USB card that measures the breadboard and feeds it: a 4-channel oscilloscope, a function generator, a DC supply, a multimeter and five digital lines, all powered by the USB cable. The student flips the task from *Simulation* to *Hardware*, builds the circuit and presses Check. The question and the grading stay the same; only the numbers now come from a real circuit, and the two waveforms can be laid one over the other.
 
 <p align="center">
-  <img src="docs/hil-card-3d.jpg" width="49%" alt="A 3D render of the OHM2ENG card">
-  <img src="docs/bench-divider-new-scope.jpg" width="25%" alt="The card and a breadboard in front of a laptop that shows the simulator's scope and the card's scope side by side">
+  <img src="docs/hil-card-3d.jpg" width="55%" alt="A 3D render of the OHM2ENG card">
 </p>
 
-<sub>*Left: the card, rendered from its design files. Right: the card on the bench with a frequency divider. The bench is as photographed; **the picture on the laptop's screen was replaced afterwards** to show the scope as it looks today, so it is an illustration and not a measurement.*</sub>
+<p align="center">
+  <img src="docs/bench-divider-new-scope.jpg" width="32%" alt="A frequency divider on a breadboard, with the simulator's scope and the card's scope side by side on the laptop (screen replaced after the photo)">
+  <img src="docs/bench-differentiator-new-scope.jpg" width="32%" alt="An op-amp differentiator on a breadboard, sine in and cosine out, with both scopes on the laptop (screen replaced after the photo)">
+  <img src="docs/bench-diode-new-scope.jpg" width="32%" alt="A diode's current-voltage curve on the card's scope in X-Y mode (screen replaced after the photo)">
+</p>
+
+<sub>*Top: the card, rendered from its design files. Below, the card on the bench: a frequency divider, an op-amp differentiator that turns a sine into a cosine, and a diode's current-voltage curve. The bench is as photographed; **the pictures on the laptop's screen were replaced afterwards** to show the scope as it looks today, so they are illustrations and not measurements.*</sub>
 
 **Status:** built, calibrated and in use since November 2026. Cards are assembled in small numbers; ask through the messages button in the app. No exercise needs one: everything can be solved in simulation.
 
